@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandbar Stream Ring - Complete Analysis</title>
+<style>
+  :root {
+    --bg: #fefcf3;
+    --bg-alt: #f9f6f0;
+    --text: #3d3d3d;
+    --heading: #5c4b3a;
+    --accent: #2a7d7d;
+    --accent-light: #e8f4f4;
+    --border: #e0d5c5;
+    --code-bg: #f0ebe3;
+    --success: #6b9b7a;
+    --warning: #c49052;
+    --error: #c97065;
+    --blue: #4a7c9b;
+    --purple: #7c5cbf;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 17px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  h1 { color: var(--heading); font-size: 2.2rem; font-weight: 700; margin-bottom: 0.25rem; letter-spacing: -0.02em; }
+  h2 { color: var(--heading); font-size: 1.5rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); }
+  h3 { color: var(--accent); font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+  h4 { color: var(--heading); font-size: 1rem; font-weight: 600; margin-top: 1rem; margin-bottom: 0.5rem; }
+  p { margin-bottom: 1rem; }
+  ul, ol { margin-left: 1.25rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { color: var(--heading); }
+
+  .subtitle { color: var(--blue); font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .date { color: #999; font-size: 0.9rem; margin-bottom: 2rem; }
+
+  .you-are-here {
+    background: linear-gradient(135deg, #f0ebe3 0%, #fefcf3 100%);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .you-are-here strong { color: var(--accent); }
+
+  .checkpoint {
+    background: var(--code-bg);
+    border-left: 4px solid var(--success);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+  .checkpoint-header { color: var(--success); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+
+  .milestone {
+    background: linear-gradient(90deg, var(--success) 0%, var(--accent) 100%);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    margin: 2rem 0;
+    font-weight: 600;
+  }
+
+  .warning-box {
+    background: #fdf8f0;
+    border-left: 4px solid var(--warning);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .warning-box > strong:first-child { color: var(--warning); }
+
+  .red-flag-box {
+    background: #fef6f5;
+    border-left: 4px solid var(--error);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .red-flag-box > strong:first-child { color: var(--error); }
+
+  .info-box {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .info-box > strong:first-child { color: var(--accent); }
+
+  .purple-box {
+    background: #f5f0ff;
+    border-left: 4px solid var(--purple);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .purple-box > strong:first-child { color: var(--purple); }
+
+  .divider-procedure { border-top: 3px solid var(--accent); margin: 2.5rem 0; padding-top: 0.5rem; }
+  .divider-checkpoint { border-top: 3px solid var(--success); margin: 2.5rem 0; padding-top: 0.5rem; }
+  .divider-warning { border-top: 3px solid var(--warning); margin: 2.5rem 0; padding-top: 0.5rem; }
+  .divider-context { border-top: 3px solid var(--heading); margin: 2.5rem 0; padding-top: 0.5rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  th {
+    background: var(--code-bg);
+    color: var(--heading);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .flow-diagram {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    font-family: 'SF Mono', Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 650px) { .two-col { grid-template-columns: 1fr; } }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 750px) { .three-col { grid-template-columns: 1fr; } }
+
+  .col-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .col-card h4 { color: var(--accent); margin-top: 0; }
+
+  .persona-card {
+    background: linear-gradient(135deg, #f0ebe3 0%, var(--accent-light) 100%);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .persona-card h4 { color: var(--heading); margin-top: 0; }
+  .persona-card .role { color: var(--blue); font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+  details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 0.75rem 0;
+  }
+  details summary {
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--heading);
+    background: var(--bg-alt);
+    border-radius: 8px;
+    user-select: none;
+  }
+  details[open] summary { border-bottom: 1px solid var(--border); border-radius: 8px 8px 0 0; }
+  details .inner { padding: 1.25rem; }
+
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    position: relative;
+    font-family: 'SF Mono', Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 1rem 0;
+    white-space: pre;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.75rem;
+  }
+  .copy-btn:hover { opacity: 0.8; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 650px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-card .number { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+  .stat-card .label { font-size: 0.8rem; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.35rem;
+  }
+  .tag-hw { background: #fef3c7; color: #92400e; }
+  .tag-sw { background: var(--accent-light); color: var(--accent); }
+  .tag-ai { background: #f5f0ff; color: var(--purple); }
+  .tag-biz { background: #ecfdf5; color: var(--success); }
+
+  .nav-links {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .nav-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-links a:hover { text-decoration: underline; }
+  .nav-links ul { list-style: none; margin-left: 0; columns: 2; }
+  @media (max-width: 650px) { .nav-links ul { columns: 1; } }
+  .nav-links li { margin-bottom: 0.35rem; }
+  .nav-links li::before { content: ''; }
+
+  .timeline {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.85rem;
+    top: 0.4rem;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+  .timeline-item .time { font-size: 0.8rem; color: var(--blue); font-weight: 600; }
+
+  .toc-link { scroll-margin-top: 1rem; }
+
+  .user-impact {
+    background: linear-gradient(135deg, #f0f7f0 0%, #fefcf3 100%);
+    border-left: 4px solid var(--success);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .user-impact .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--success);
+    margin-bottom: 0.5rem;
+  }
+  .user-impact .done-well, .user-impact .done-poorly {
+    margin: 0.75rem 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .user-impact .done-well {
+    background: rgba(107, 155, 122, 0.08);
+  }
+  .user-impact .done-poorly {
+    background: rgba(201, 112, 101, 0.08);
+  }
+  .user-impact .done-well strong { color: var(--success); }
+  .user-impact .done-poorly strong { color: var(--error); }
+
+  .cto-questions {
+    background: linear-gradient(135deg, #f5f0ff 0%, #fefcf3 100%);
+    border-left: 4px solid var(--purple);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .cto-questions .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--purple);
+    margin-bottom: 0.5rem;
+  }
+  .cto-questions .q-item {
+    margin: 0.6rem 0;
+    padding: 0.5rem 0.75rem;
+    background: rgba(124, 92, 191, 0.05);
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .cto-questions .q-item .q-text { font-weight: 600; color: var(--heading); }
+  .cto-questions .q-item .q-why { font-size: 0.85rem; color: #888; font-style: italic; margin-top: 0.25rem; }
+
+  .synthesis-box {
+    background: linear-gradient(135deg, #f5f0ff 0%, #e8f4f4 50%, #f0ebe3 100%);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 1.5rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .synthesis-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple), var(--accent), var(--success));
+  }
+  .synthesis-box h3 { color: var(--purple); margin-top: 0; font-size: 1.1rem; }
+  .synthesis-box .agent-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 700px) { .synthesis-box .agent-grid { grid-template-columns: repeat(2, 1fr); } }
+  .synthesis-box .agent-chip {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  .synthesis-box .agent-chip .agent-icon { font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .synthesis-box .agent-chip strong { display: block; color: var(--heading); font-size: 0.8rem; }
+  .synthesis-box .agent-chip span { color: #999; font-size: 0.75rem; }
+  .synthesis-box .source-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+  .synthesis-box .source-tag {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--heading);
+    font-weight: 500;
+  }
+  .synthesis-box .arrow-flow {
+    text-align: center;
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin: 0.75rem 0;
+    font-family: 'SF Mono', Monaco, Consolas, monospace;
+  }
+
+  .tier-section {
+    margin: 1.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .tier-header {
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .tier-1 .tier-header { background: linear-gradient(90deg, rgba(42,125,125,0.12), rgba(42,125,125,0.04)); color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .tier-2 .tier-header { background: linear-gradient(90deg, rgba(124,92,191,0.12), rgba(124,92,191,0.04)); color: var(--purple); border-bottom: 2px solid var(--purple); }
+  .tier-3 .tier-header { background: linear-gradient(90deg, rgba(196,144,82,0.12), rgba(196,144,82,0.04)); color: var(--warning); border-bottom: 2px solid var(--warning); }
+  .tier-4 .tier-header { background: linear-gradient(90deg, rgba(107,155,122,0.12), rgba(107,155,122,0.04)); color: var(--success); border-bottom: 2px solid var(--success); }
+  .tier-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    color: white;
+  }
+  .tier-1 .tier-badge { background: var(--accent); }
+  .tier-2 .tier-badge { background: var(--purple); }
+  .tier-3 .tier-badge { background: var(--warning); }
+  .tier-4 .tier-badge { background: var(--success); }
+  .tier-body { padding: 1rem 1.5rem; }
+  .tier-q {
+    padding: 1rem;
+    margin: 0.75rem 0;
+    background: var(--bg-alt);
+    border-radius: 8px;
+    border-left: 3px solid var(--border);
+  }
+  .tier-1 .tier-q { border-left-color: var(--accent); }
+  .tier-2 .tier-q { border-left-color: var(--purple); }
+  .tier-3 .tier-q { border-left-color: var(--warning); }
+  .tier-4 .tier-q { border-left-color: var(--success); }
+  .tier-q .q-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #999;
+    margin-bottom: 0.35rem;
+  }
+  .tier-q .q-main { font-weight: 600; color: var(--heading); line-height: 1.5; }
+  .tier-q .q-inference {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    background: rgba(124, 92, 191, 0.06);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.55;
+  }
+  .tier-q .q-inference strong { color: var(--purple); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tier-q .q-context {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+  }
+</style>
+<script>
+function copyCode(btn) {
+  const code = btn.parentElement.querySelector('code') || btn.parentElement;
+  const text = code.innerText.replace('Copy', '').trim();
+  navigator.clipboard.writeText(text);
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = 'Copy', 1500);
+}
+</script>
+</head>
+<body>
+
+<h1>Sandbar & Stream Ring</h1>
+<p class="subtitle">Complete Product, Technical & Competitive Analysis for iOS Product Engineer Role</p>
+<p class="date">Research compiled February 8, 2026</p>
+
+<div class="you-are-here">
+  <strong>You Are Here:</strong> This is the deep reference document covering everything about Sandbar, the Stream Ring product, the iOS technical stack you'd work on, and the competitive landscape. For interview-specific prep (questions to ask, talking points, meeting playbook), see the companion document: <strong>sandbar-founder-meeting-prep.html</strong>
+</div>
+
+<div class="synthesis-box">
+  <h3>How This Research Was Synthesized</h3>
+  <p>This document was produced through a multi-agent research process using Claude Code's agent teams feature. Rather than a single pass of research, four specialized agents worked in parallel -- each focused on a different angle of the same problem -- then their findings were cross-referenced, contradictions resolved, and inferences layered on top.</p>
+
+  <div class="agent-grid">
+    <div class="agent-chip">
+      <div class="agent-icon">&#128269;</div>
+      <strong>Product Researcher</strong>
+      <span>Company, team, product, funding, positioning</span>
+    </div>
+    <div class="agent-chip">
+      <div class="agent-icon">&#9881;</div>
+      <strong>Tech Stack Analyst</strong>
+      <span>iOS frameworks, APIs, architecture patterns</span>
+    </div>
+    <div class="agent-chip">
+      <div class="agent-icon">&#127919;</div>
+      <strong>Competitive Analyst</strong>
+      <span>Market landscape, failed/active competitors, threats</span>
+    </div>
+    <div class="agent-chip">
+      <div class="agent-icon">&#128161;</div>
+      <strong>Interview Strategist</strong>
+      <span>Questions, inferences, meeting playbook</span>
+    </div>
+  </div>
+
+  <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>Sources ingested and cross-referenced:</strong></p>
+  <div class="source-list">
+    <span class="source-tag">Job Description</span>
+    <span class="source-tag">Sandbar Website</span>
+    <span class="source-tag">The Verge Coverage</span>
+    <span class="source-tag">LinkedIn Profiles</span>
+    <span class="source-tag">CTRL-labs Research</span>
+    <span class="source-tag">Apple Developer Docs</span>
+    <span class="source-tag">CoreBluetooth APIs</span>
+    <span class="source-tag">WhisperKit Documentation</span>
+    <span class="source-tag">WWDC 2025 Sessions</span>
+    <span class="source-tag">Competitor Teardowns</span>
+    <span class="source-tag">mem0 Architecture</span>
+    <span class="source-tag">BLE Protocol Specs</span>
+    <span class="source-tag">Oura/WHOOP Engineering Blogs</span>
+    <span class="source-tag">Wearable Startup Postmortems</span>
+  </div>
+
+  <div class="arrow-flow">Sources &rarr; Agent Research &rarr; Cross-Reference &rarr; Inference Layer &rarr; Question Generation</div>
+
+  <p style="font-size: 0.9rem; margin-bottom: 0;">The key insight from this process: most of the valuable questions below aren't found in any single source. They emerge from <strong>connecting dots across sources</strong> -- e.g., combining BLE protocol constraints with Sandbar's "audio discarded after transcription" privacy stance to infer that there's no second chance if transcription fails, which raises specific questions about the audio quality chain. The inference notes on each question show this reasoning, so the conversation with the CTO isn't just informed -- it demonstrates a specific way of thinking about the product.</p>
+</div>
+
+<div class="nav-links">
+  <strong>Quick Navigation</strong>
+  <ul>
+    <li><a href="#company">1. Company & Team</a></li>
+    <li><a href="#product">2. The Product</a></li>
+    <li><a href="#user-journey">3. User Journey</a></li>
+    <li><a href="#tech-stack">4. iOS Technical Stack</a></li>
+    <li><a href="#data-pipeline">5. Data Pipeline Deep Dive</a></li>
+    <li><a href="#constraints">6. Technical Constraints</a></li>
+    <li><a href="#questions">7. CTO Meeting Questions</a></li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<div class="divider-context"></div>
+<h2 id="company" class="toc-link">1. Company & Team</h2>
+<!-- ============================================================ -->
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="number">$13M</div>
+    <div class="label">Seed Raised</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">2023</div>
+    <div class="label">Founded</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">NYC</div>
+    <div class="label">HQ</div>
+  </div>
+  <div class="stat-card">
+    <div class="number">Summer '26</div>
+    <div class="label">Ship Date</div>
+  </div>
+</div>
+
+<p><strong>Sandbar</strong> is a seed-stage AI wearable startup building the <strong>Stream Ring</strong> -- "the first private voice ring & conversational notes app." They describe themselves as "an interface company" with the philosophy that "technology should act as a self-extension, to expand human expression."</p>
+
+<p><strong>Investors:</strong> True Ventures (led), Upfront Ventures, Betaworks. True Ventures positions this alongside their track record with Fitbit, Peloton, and Ring (doorbell).</p>
+
+<h3>Founding Team</h3>
+
+<div class="two-col">
+  <div class="persona-card">
+    <h4>Mina Fahmi -- Co-founder & CEO</h4>
+    <div class="role">Co-founder, product vision</div>
+    <ul>
+      <li><strong>MIT</strong> BS (5.0 GPA): Mechanical Engineering, minors in CS, Neuroscience, Design</li>
+      <li><strong>Research:</strong> MIT Koch Institute, MIT Media Lab (Biomechatronics -- prosthetics, exoskeletons, neuroengineering)</li>
+      <li><strong>Johns Hopkins APL:</strong> Robotic neuroprostheses</li>
+      <li><strong>Kernel:</strong> Neural engineering intern (Bryan Johnson's brain-computer interface company)</li>
+      <li><strong>Magic Leap:</strong> MechE intern (AR)</li>
+      <li><strong>CTRL-labs:</strong> Product Manager (neural interface tech)</li>
+      <li><strong>Meta:</strong> PM, future computing platforms (AR/VR)</li>
+    </ul>
+    <p><em>Deep neurotechnology + HCI background. Product-minded founder, not a traditional engineer.</em></p>
+  </div>
+  <div class="persona-card">
+    <h4>Kirak Hong -- Co-founder & CTO</h4>
+    <div class="role">Your meeting Monday &mdash; technical co-founder</div>
+    <ul>
+      <li><strong>PhD Georgia Tech:</strong> Computer Science (distributed systems, stream processing)</li>
+      <li><strong>Google:</strong> Software Engineer (2014-2018)</li>
+      <li><strong>CTRL-labs:</strong> Senior/Lead Software Engineer (2018-2019)</li>
+      <li><strong>Meta:</strong> Technical Lead Manager, then SWE (2020-2023)</li>
+      <li><strong>Specialties:</strong> Distributed systems, stream processing, sensor/camera networks, system architecture</li>
+    </ul>
+    <p><em>The CTO's name "Stream" processing expertise likely influenced the product name.</em></p>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="col-card">
+    <h4>Sam Bowen -- VP of Hardware</h4>
+    <p>Previously VP of Hardware at <strong>Amazon, Fitbit, and Peloton</strong>. Deep consumer hardware manufacturing and shipping experience. Knows how to take a product from prototype to mass production.</p>
+  </div>
+  <div class="col-card">
+    <h4>Brooke Travis -- VP of Brand</h4>
+    <p>Previously at <strong>Equinox, Dior, and Gap</strong>. Signals a premium/luxury brand positioning. Looking for "people who think in motion -- creators, builders."</p>
+  </div>
+</div>
+
+<div class="info-box">
+  <strong>Key Fact:</strong> Fahmi and Hong met at <strong>CTRL-labs</strong>, the neural interface startup that Meta acquired in 2019 for reportedly $500M-$1B. CTRL-labs' technology (EMG wristband for neural input) now powers Meta's smart glasses and wearables. This is world-class HCI and wearable engineering DNA.
+</div>
+
+<!-- ============================================================ -->
+<div class="divider-procedure"></div>
+<h2 id="product" class="toc-link">2. The Product: Stream Ring</h2>
+<!-- ============================================================ -->
+
+<p><strong>What it is:</strong> A wearable ring with a microphone, paired with an iOS app. "A mouse for voice."</p>
+<p><strong>What it is NOT:</strong> Not a health/fitness tracker. No heart rate, no sleep tracking, no biometrics. This is a pure voice/AI product.</p>
+
+<h3>Hardware Specs</h3>
+
+<table>
+  <tr><th>Feature</th><th>Detail</th></tr>
+  <tr><td>Materials</td><td>Aluminum outer, resin inner, glass touchpad</td></tr>
+  <tr><td>Colors</td><td>Matte Silver ($249) / Polished Gold with PVD coating ($299)</td></tr>
+  <tr><td>Sizes</td><td>5-13, designed for index finger wear</td></tr>
+  <tr><td>Battery</td><td>"All-day" (no specific hours). USB-C charging.</td></tr>
+  <tr><td>Water Resistance</td><td>Rain/handwashing -- NOT swim-proof</td></tr>
+  <tr><td>Microphone</td><td>Touch-activated, tuned for whispers in noisy environments</td></tr>
+  <tr><td>Touch</td><td>Capacitive touchpad (glass surface on top)</td></tr>
+  <tr><td>Motion</td><td>IMU (Inertial Measurement Unit) for gesture recognition</td></tr>
+  <tr><td>Haptics</td><td>LRA (Linear Resonant Actuator) for feedback</td></tr>
+  <tr><td>Storage</td><td>Local on-ring storage for offline recording</td></tr>
+  <tr><td>Connectivity</td><td>BLE to iPhone</td></tr>
+</table>
+
+<h3>Gestures & Controls</h3>
+
+<table>
+  <tr><th>Gesture</th><th>Action</th></tr>
+  <tr><td><strong>Hold</strong> touchpad</td><td>Speak/record a note</td></tr>
+  <tr><td><strong>Tap</strong></td><td>Interrupt/restart recording, play/pause music</td></tr>
+  <tr><td><strong>Double tap</strong></td><td>Next track</td></tr>
+  <tr><td><strong>Swipe</strong></td><td>Volume control</td></tr>
+  <tr><td><strong>Haptic vibration</strong></td><td>Confirms note saved (works without earbuds)</td></tr>
+</table>
+
+<h3>Pricing & Business Model</h3>
+
+<div class="two-col">
+  <div class="col-card">
+    <h4>Hardware</h4>
+    <ul>
+      <li>Silver: <strong>$249</strong> preorder / $299 MSRP</li>
+      <li>Gold: <strong>$299</strong> preorder</li>
+      <li>Refundable preorder, 30-day returns, 1-year warranty</li>
+      <li>Free sizing kit included</li>
+    </ul>
+  </div>
+  <div class="col-card">
+    <h4>Subscription</h4>
+    <ul>
+      <li><strong>Free:</strong> Unlimited notes, limited AI chat</li>
+      <li><strong>Stream Pro ($10/mo):</strong> Unlimited chats, unlimited notes, early access</li>
+      <li>3 months free Pro with ring purchase</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<div class="divider-procedure"></div>
+<h2 id="user-journey" class="toc-link">3. User Journey</h2>
+<!-- ============================================================ -->
+
+<div class="flow-diagram">
+  <strong>The Core Loop</strong><br><br>
+  [User wears ring on index finger]<br>
+  &darr;<br>
+  [Holds touchpad &amp; whispers/speaks a thought]<br>
+  &darr;<br>
+  [Ring captures audio, haptic confirms]<br>
+  &darr;<br>
+  [Audio transcribed to text -- audio NOT stored]<br>
+  &darr;<br>
+  [Text appears in Stream app, organized by AI]<br>
+  &darr;<br>
+  [User can continue conversing with AI through ring]
+</div>
+
+<h3>Key App Features</h3>
+
+<details>
+  <summary>Voice Notes & Capture</summary>
+  <div class="inner">
+    <ul>
+      <li>Unlimited notes on free tier</li>
+      <li>Audio transcribed to text -- <strong>audio is NOT stored</strong></li>
+      <li>Haptic confirmation when note is saved</li>
+      <li>Works with or without earbuds/headphones</li>
+      <li>Ring can record locally even without phone connection, syncs later</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>Inner Voice AI</summary>
+  <div class="inner">
+    <ul>
+      <li>The AI assistant that responds in a <strong>personalized voice</strong></li>
+      <li>Partially generated from YOUR own voice on first setup -- "feels like talking with yourself"</li>
+      <li>Can be updated, deleted, or switched to non-personalized</li>
+      <li>Learns how you talk and what you care about over time</li>
+      <li>CEO describes it as "part inner dialogue and part notes" -- more internalized voice with feedback than a traditional assistant</li>
+      <li>Can ask follow-up questions, help build ideas, draft notes</li>
+    </ul>
+    <div class="purple-box">
+      <strong>Philosophy:</strong> This is NOT positioned as "talk to an AI assistant." It's positioned as "talk to yourself, with AI feedback." The distinction is intentional -- technology as self-extension, not as separate entity.
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Conversational Notes</summary>
+  <div class="inner">
+    <ul>
+      <li>Turns voice captures into structured outlines</li>
+      <li>Handles simple things (grocery lists) to complex (full conversation outlines)</li>
+      <li>Notes can be edited by user or AI</li>
+      <li>Topic-based organization for building ideas over time</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>Time-Based Review</summary>
+  <div class="inner">
+    <ul>
+      <li>"Pinch to zoom out" to review what you've discussed over days or weeks</li>
+      <li>Daily summaries of your thoughts/conversations</li>
+      <li>Pattern recognition across time</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>Music Control</summary>
+  <div class="inner">
+    <ul>
+      <li>Works with any headphones</li>
+      <li>Compatible with Spotify, Apple Music, podcasts</li>
+      <li>Play/pause (tap), skip (double tap), volume (swipe)</li>
+    </ul>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<div class="divider-procedure"></div>
+<h2 id="tech-stack" class="toc-link">4. iOS Technical Stack</h2>
+<!-- ============================================================ -->
+
+<p>This is what you'd likely be working on. Every layer mapped to specific iOS frameworks and APIs.</p>
+
+<div class="milestone">The Complete iOS Technology Map</div>
+
+<table>
+  <tr><th>Layer</th><th>Technologies</th><th>Notes</th></tr>
+  <tr>
+    <td><span class="tag tag-hw">BLE</span></td>
+    <td>CoreBluetooth, AccessorySetupKit, Custom GATT Profile</td>
+    <td>Ring acts as CBPeripheral, iPhone as CBCentralManager. Custom GATT service for audio data streaming.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-hw">Audio</span></td>
+    <td>AVAudioEngine, Accelerate/vDSP, AudioToolbox</td>
+    <td>Audio decoding, processing pipeline, waveform visualization via FFT.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-sw">Networking</span></td>
+    <td>URLSessionWebSocketTask, URLSession, Network.framework</td>
+    <td>WebSockets for real-time AI communication. REST for batch operations.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-ai">AI/ML</span></td>
+    <td>Core ML, WhisperKit, Apple Foundation Models, SpeechAnalyzer, Natural Language</td>
+    <td>Three-tier: on-device instant, cloud near-real-time, cloud batch.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-sw">Background</span></td>
+    <td>BGTaskScheduler, BGContinuedProcessingTask, BLE State Restoration</td>
+    <td>Critical for always-connected wearable companion.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-sw">OS Integration</span></td>
+    <td>App Intents, ActivityKit, WidgetKit, CoreSpotlight, HealthKit</td>
+    <td>Live Activities for recording status, Siri integration, system search.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-sw">Data</span></td>
+    <td>SwiftData, CloudKit, CryptoKit, Keychain</td>
+    <td>Local-first with CloudKit sync. Encrypted storage for conversations.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-sw">UI</span></td>
+    <td>SwiftUI, Swift Charts, Custom Animations</td>
+    <td>Real-time waveforms, conversation timelines, cards/feed patterns.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-sw">Privacy</span></td>
+    <td>CryptoKit, App Tracking Transparency, On-Device ML</td>
+    <td>Privacy-first architecture. Audio never leaves device in raw form.</td>
+  </tr>
+  <tr>
+    <td><span class="tag tag-sw">Metrics</span></td>
+    <td>MetricKit, os_signpost, TelemetryDeck</td>
+    <td>Performance monitoring, analytics, crash reporting.</td>
+  </tr>
+</table>
+
+<h3>Deep Dive: BLE Communication</h3>
+
+<details>
+  <summary>CoreBluetooth Architecture</summary>
+  <div class="inner">
+    <p>CoreBluetooth uses a <strong>central-peripheral</strong> model. The iPhone (CBCentralManager) scans for and connects to the Stream Ring (CBPeripheral). Communication happens over GATT (Generic Attribute Profile).</p>
+    <p>Since there is no adopted BLE voice profile, Stream Ring would need a <strong>custom GATT service</strong> with characteristics for:</p>
+    <ul>
+      <li><strong>Audio data streaming</strong> via GATT notifications (~100 byte frames including 4 bytes metadata)</li>
+      <li><strong>Device status/battery level</strong></li>
+      <li><strong>Configuration commands</strong> (sensitivity, recording mode)</li>
+      <li><strong>Firmware update channel</strong> (DFU service)</li>
+    </ul>
+    <p><strong>AccessorySetupKit (iOS 18+)</strong> could give Stream Ring an AirPods-like one-tap pairing experience: bring ring near iPhone, popup appears, one-tap to pair.</p>
+
+    <h4>Background BLE Operation</h4>
+    <ul>
+      <li><strong>State Preservation & Restoration</strong> -- iOS preserves CBCentralManager state and relaunches app for BLE events even after system termination</li>
+      <li>Requires restoration identifier string when initializing CBCentralManager</li>
+      <li>System tracks: services being scanned, peripherals connected/connecting, subscribed characteristics</li>
+      <li><strong>Critical limitation:</strong> Does NOT work if user force-quits the app or toggles Bluetooth off in Settings</li>
+      <li>Background mode required: <code>bluetooth-central</code> in Info.plist</li>
+    </ul>
+
+    <h4>Key Difference from Health Rings</h4>
+    <p>Oura Ring and similar devices use <strong>periodic batch sync</strong> -- user opens app, data transfers. Stream Ring needs <strong>continuous or near-continuous audio streaming</strong>, which is architecturally different and much more challenging for battery and reliability.</p>
+
+    <div class="user-impact">
+      <div class="section-label">What This Means for the User</div>
+      <p>BLE is the invisible bridge between the ring and the phone. The user never thinks about it -- until it breaks. Every interaction (hold to speak, haptic confirm, note appears in app) depends on this layer being rock-solid.</p>
+      <div class="done-well">
+        <strong>Done well:</strong> The user presses the touchpad, speaks, feels a haptic, and their note appears in the app within seconds. Seamless. The ring reconnects instantly after being out of range (elevator, bathroom). Pairing on day one feels like AirPods -- effortless. The user forgets BLE exists.
+      </div>
+      <div class="done-poorly">
+        <strong>Done poorly:</strong> Notes go missing because the BLE connection dropped mid-transfer. The user has to manually re-pair the ring after iOS kills the app in background. "Why didn't my note save?" becomes a support ticket theme. Pairing is a multi-step Bluetooth settings dance that loses non-technical users on day one. Ring battery drains in 4 hours because BLE connection management is wasteful.
+      </div>
+      <p>The user's trust in the product lives or dies at this layer. If capturing a thought ever feels unreliable, they'll stop wearing the ring -- and the habit never forms.</p>
+    </div>
+
+    <div class="cto-questions">
+      <div class="section-label">Open Questions for the CTO</div>
+      <div class="q-item">
+        <div class="q-text">"How stable is the BLE connection in real-world conditions -- walking, subway, pocket transitions? What's the reconnection strategy when the user goes in and out of range?"</div>
+        <div class="q-why">Gets at whether they've solved the hardest BLE UX problem or are still working through it.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"Are you using AccessorySetupKit for pairing, or is there a custom onboarding flow? How does the first-time setup experience work?"</div>
+        <div class="q-why">First impressions matter enormously for hardware. This reveals how polished the pairing UX is.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"When the app gets terminated by iOS in background, how does the ring handle it? Is there on-ring buffering, and how much latency does the user experience when the app relaunches?"</div>
+        <div class="q-why">This is the single hardest iOS+BLE challenge. The answer reveals how deep the team has gone on background execution.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"What does the GATT profile look like? Are you using a custom service, and how are you handling MTU negotiation across different iPhone models?"</div>
+        <div class="q-why">Shows you understand the protocol-level details. The answer tells you how custom vs. standard their BLE stack is.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Audio Codec Selection</summary>
+  <div class="inner">
+    <p>BLE bandwidth is limited to ~200-300 Kbps practical throughput. Raw audio at 16kHz/16-bit is 256 Kbps. Audio <strong>must</strong> be compressed on the ring before BLE transmission.</p>
+    <table>
+      <tr><th>Codec</th><th>Bitrate</th><th>Latency</th><th>BLE Suitability</th><th>Notes</th></tr>
+      <tr><td><strong>LC3</strong></td><td>32-160 Kbps</td><td>7.5-10ms</td><td>Best</td><td>Purpose-built for BLE. 1/3 complexity of Opus. Half bitrate of SBC for equivalent quality.</td></tr>
+      <tr><td><strong>Opus</strong></td><td>6-510 Kbps</td><td>2.5-60ms</td><td>Good</td><td>Industry standard. Better at very low bitrates. Higher decoder complexity.</td></tr>
+      <tr><td><strong>AAC-ELD</strong></td><td>24-64 Kbps</td><td>~15ms</td><td>Moderate</td><td>Apple-native. Higher power on embedded hardware.</td></tr>
+      <tr><td><strong>ADPCM</strong></td><td>~64 Kbps</td><td>Minimal</td><td>Adequate</td><td>Very low complexity. Good for speech only.</td></tr>
+    </table>
+    <p><strong>Most likely:</strong> LC3 at 32 Kbps (speech-quality, 16 kHz) for continuous streaming, or Opus at 24-32 Kbps for flexibility.</p>
+
+    <div class="user-impact">
+      <div class="section-label">What This Means for the User</div>
+      <p>The codec is invisible to the user, but its quality directly determines whether their words get transcribed correctly. This is the first link in the quality chain: <strong>mic quality &rarr; codec compression &rarr; BLE transfer &rarr; transcription accuracy &rarr; useful note</strong>. If the codec mangles speech, everything downstream fails -- and since audio is discarded after transcription, there's no second chance.</p>
+      <div class="done-well">
+        <strong>Done well:</strong> The user whispers "remind me to call Sarah about the proposal" in a noisy coffee shop and gets back exactly that. Names, numbers, and context are captured accurately. The user builds trust that the ring "gets" them.
+      </div>
+      <div class="done-poorly">
+        <strong>Done poorly:</strong> "Call Sarah about the proposal" becomes "call Sara about the propos." The user spends more time correcting transcriptions than they saved by not typing. Noisy environments become unusable. Whisper mode (a key selling point) doesn't work because the codec throws away too much signal at low volumes.
+      </div>
+      <p>This also directly impacts ring battery life -- a more complex codec drains the ring faster. The user experiences this as "why is my ring dead by 2pm?" The codec choice is a three-way tradeoff the user feels but never sees: <strong>audio quality vs. battery life vs. BLE bandwidth</strong>.</p>
+    </div>
+
+    <div class="cto-questions">
+      <div class="section-label">Open Questions for the CTO</div>
+      <div class="q-item">
+        <div class="q-text">"How are you handling the audio quality chain from ring mic to transcription? Have you found the codec compression to be a bottleneck for transcription accuracy, or is the mic quality the limiting factor?"</div>
+        <div class="q-why">Gets at which part of the pipeline they're fighting the most. The answer tells you where engineering effort is concentrated.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"The whisper-in-noisy-environments use case is a strong selling point. How well does the current pipeline handle that? Is there on-ring noise suppression before compression, or is that handled on the phone side?"</div>
+        <div class="q-why">Probes a specific UX promise. If noise handling is phone-side, it means raw noisy audio is traveling over BLE, which is wasteful and quality-degrading.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"Since audio is discarded after transcription, have you considered keeping a short-term audio buffer on the phone for re-processing if the user flags a bad transcription? Or does the privacy stance rule that out?"</div>
+        <div class="q-why">Shows you're thinking about the tension between privacy commitments and quality recovery. This is a real architectural dilemma they're almost certainly debating.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>AI Processing Architecture</summary>
+  <div class="inner">
+    <p>Sandbar uses "a blend of on-device, phone, and cloud processing" with "multiple large language models." Here's what that likely looks like:</p>
+
+    <h4>Tier 1: On-Device (Instant)</h4>
+    <ul>
+      <li><strong>WhisperKit</strong> (by Argmax) -- Optimized Whisper models for Apple Silicon. Whisper Large v3 Turbo (1B params) runs on-device.</li>
+      <li><strong>SpeechAnalyzer</strong> (WWDC 2025) -- Apple's modernized on-device speech recognition</li>
+      <li><strong>Apple Foundation Models</strong> (WWDC 2025) -- On-device LLM for text processing, summarization, entity extraction</li>
+      <li>Voice activity detection, keyword spotting, speaker change detection</li>
+    </ul>
+
+    <h4>Tier 2: Cloud, Near-Real-Time</h4>
+    <ul>
+      <li>High-accuracy transcription with speaker diarization</li>
+      <li>Real-time insight generation via WebSocket/SSE</li>
+      <li>GPT-4o / Claude / custom models for conversation analysis</li>
+    </ul>
+
+    <h4>Tier 3: Cloud, Batch</h4>
+    <ul>
+      <li>Daily summaries, conversation analytics</li>
+      <li>Long-term pattern recognition, relationship insights</li>
+      <li>Processed via BGContinuedProcessingTask or triggered by silent push</li>
+    </ul>
+
+    <div class="info-box">
+      <strong>BGContinuedProcessingTask (iOS 26):</strong> A game-changer for this product. Lets apps finish complex user-initiated jobs even after backgrounding, running well beyond usual time limits. Even provides GPU access. Perfect for processing a long audio recording into a summary.
+    </div>
+
+    <div class="user-impact">
+      <div class="section-label">What This Means for the User</div>
+      <p>This is where the "magic" happens -- raw words become organized thoughts. The AI layer is what separates Stream from a basic voice memo app. The user's experience of intelligence, speed, and personalization all come from how well this tier system works.</p>
+      <div class="done-well">
+        <strong>Done well:</strong> The user rambles for 90 seconds about three different topics and opens the app to find them neatly separated into distinct notes with headers, action items extracted, and a follow-up question that actually makes sense. The daily summary at 9pm feels like a personal assistant who was paying attention all day. Over weeks, the AI starts anticipating patterns -- "you've mentioned this project 8 times, want me to consolidate your thoughts?"
+      </div>
+      <div class="done-poorly">
+        <strong>Done poorly:</strong> Notes arrive 30 seconds after speaking, breaking the "capture and move on" flow. The AI over-organizes simple grocery lists into category hierarchies nobody asked for. The "Inner Voice" feels generic and robotic -- not like talking to yourself. Daily summaries are just a list of what you said, not synthesis. The AI doesn't improve over time and keeps asking basic questions it should know by now. Cloud processing costs $3/user/day and the subscription economics don't work.
+      </div>
+      <p>The tier system directly affects user perception: Tier 1 (on-device) controls how fast notes appear. Tier 2 (cloud real-time) controls how smart the AI feels. Tier 3 (batch) controls whether the product gets better over time. If any tier fails, a different part of the user experience degrades.</p>
+    </div>
+
+    <div class="cto-questions">
+      <div class="section-label">Open Questions for the CTO</div>
+      <div class="q-item">
+        <div class="q-text">"You mention using multiple LLMs. How does the routing work -- is there a classifier deciding which model handles which task, or is it more static (e.g., Whisper for transcription, GPT for organization)? How do you think about cost per interaction at scale?"</div>
+        <div class="q-why">Multi-LLM orchestration is expensive and complex. The answer reveals whether this is a deliberate architecture or aspirational. Cost per interaction matters enormously for a $10/mo subscription.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"How much are you leaning into Apple's on-device Foundation Models vs. cloud models? With Apple Intelligence improving every iOS release, does the balance shift toward on-device over time?"</div>
+        <div class="q-why">This is a strategic architecture question. If on-device models get good enough, cloud costs drop dramatically and privacy improves. Shows you're thinking about the trajectory, not just the current state.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"The 'Inner Voice' personalization -- how much of that is happening on-device vs. cloud? Is there a user-specific model or embedding that lives on the phone, or does personalization require cloud context?"</div>
+        <div class="q-why">Gets at the most differentiated feature. If personalization requires cloud, it has latency and privacy implications. If it's on-device, it's more constrained but more private.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"What's the current latency from 'user finishes speaking' to 'organized note appears in app'? And is there a target you're working toward?"</div>
+        <div class="q-why">Concrete, measurable. The answer tells you where they are vs. where they need to be. If they don't know this number, it's a signal about metrics maturity.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>Data Architecture</summary>
+  <div class="inner">
+    <p><strong>Recommended stack: SwiftData + CloudKit (Local-First)</strong></p>
+    <p>Core data models would likely include:</p>
+    <div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>Conversation: id, startTime, endTime, participants, location, tags, focusMode
+TranscriptSegment: id, conversationId, speakerId, text, startTime, endTime, confidence
+Insight: id, conversationId, type (actionItem/summary/keyPoint), content, createdAt
+DailySummary: id, date, highlights, actionItems, conversationCount, topTopics
+Speaker: id, name, voiceProfile, relationship
+RingSync: id, ringTimestamp, syncedAt, segmentCount, status</code></div>
+    <p><strong>Local-first pattern:</strong> All writes go to local SwiftData store immediately. CloudKit sync happens opportunistically in background. This means the app is always responsive, even offline.</p>
+    <p><strong>Search:</strong> CoreSpotlight integration for system-level search ("that conversation where we discussed X" from iPhone search), plus SwiftData's <code>#Predicate</code> for in-app filtering.</p>
+
+    <div class="user-impact">
+      <div class="section-label">What This Means for the User</div>
+      <p>The data layer is the user's memory. Every thought they've ever captured lives here. The architecture determines whether those thoughts are findable, fast, and safe -- or whether the app feels sluggish, loses data, or breaks trust.</p>
+      <div class="done-well">
+        <strong>Done well:</strong> The user captures 20 notes a day for 6 months and the app still loads instantly. Search finds "that thing I said about the kitchen renovation" from three months ago in under a second. They get a new phone, and everything syncs seamlessly. Even when they're on a flight with no connectivity, notes save instantly and sync later. Their data feels permanent and trustworthy -- they start relying on it as an extension of their memory.
+      </div>
+      <div class="done-poorly">
+        <strong>Done poorly:</strong> The app gets slower as notes accumulate. Search is basic keyword matching that can't find things by concept. Switching phones loses notes (CloudKit sync failures are silent). Conflict resolution when ring data syncs after a long offline period creates duplicate or garbled entries. The user opens the app to check yesterday's notes and sees a spinner for 3 seconds. They stop trusting the app as their "second brain" and go back to Apple Notes.
+      </div>
+      <p>The "pinch to zoom out" time-based review feature (weeks/months of thoughts) is entirely dependent on data architecture. If querying across months of conversation data is slow, the feature that makes Stream feel like a thinking partner instead of a note-taker doesn't work.</p>
+    </div>
+
+    <div class="cto-questions">
+      <div class="section-label">Open Questions for the CTO</div>
+      <div class="q-item">
+        <div class="q-text">"What does your data layer look like right now -- SwiftData, Core Data, something custom? And how are you handling sync across devices?"</div>
+        <div class="q-why">Foundational architecture question. The answer tells you whether you'd be building on solid ground or rearchitecting. CloudKit vs. custom sync is a major fork in the road.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"For the time-based review and daily summaries, how are you handling queries across months of conversation data? Is there an indexing strategy, or is it LLM-generated at query time?"</div>
+        <div class="q-why">Gets at whether their most differentiated UX feature (zooming out over time) is architecturally supported or a bottleneck waiting to happen.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"When the ring syncs after being offline for hours, how does conflict resolution work? Is the ring's local store the source of truth, or is there a merge strategy?"</div>
+        <div class="q-why">Offline-first is easy to say, hard to get right. The answer reveals how much they've thought about the edge cases that cause data loss.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"Are you thinking about CoreSpotlight for system-level search, so users can find their Stream notes from the iPhone search bar? That seems like a natural fit for a 'second brain' product."</div>
+        <div class="q-why">Suggests a concrete, high-value integration they may not have prioritized. Shows product thinking about how the app lives within the iOS ecosystem, not just inside its own sandbox.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>OS-Level Integrations</summary>
+  <div class="inner">
+    <table>
+      <tr><th>Integration</th><th>Use Case for Stream</th></tr>
+      <tr><td><strong>App Intents / Siri</strong></td><td>"Hey Siri, what did I say about the project?" / "Summarize today's notes"</td></tr>
+      <tr><td><strong>Live Activities</strong></td><td>Recording status on Lock Screen + Dynamic Island. Real-time transcription snippets. Ring battery level.</td></tr>
+      <tr><td><strong>WidgetKit</strong></td><td>Daily summary card, ring battery/connection status, recent insights</td></tr>
+      <tr><td><strong>CoreSpotlight</strong></td><td>Index all transcripts for system-wide search</td></tr>
+      <tr><td><strong>Focus Filters</strong></td><td>Auto-tag conversations Work/Personal based on active Focus mode</td></tr>
+      <tr><td><strong>Share Extensions</strong></td><td>Share summaries to Notes, Messages, Slack</td></tr>
+      <tr><td><strong>Notification Content</strong></td><td>Rich notifications with inline conversation previews</td></tr>
+    </table>
+
+    <div class="user-impact">
+      <div class="section-label">What This Means for the User</div>
+      <p>OS integrations determine whether Stream feels like a native part of the iPhone or a siloed app you have to open. The difference between "I asked Siri to summarize my day and it worked" vs. "I have to open the Stream app, navigate to summaries, and wait for it to load" is the difference between a product that becomes habitual and one that gets forgotten.</p>
+      <div class="done-well">
+        <strong>Done well:</strong> The user glances at their Lock Screen and sees a Live Activity showing the ring is connected and their last note. They ask Siri "what did I talk about today?" and get a summary without opening the app. A widget on their Home Screen shows today's top insights. When they search their iPhone for "kitchen renovation," Stream notes appear alongside Messages and Safari results. The ring and app feel like they're built into iOS.
+      </div>
+      <div class="done-poorly">
+        <strong>Done poorly:</strong> The app is an island. No widgets, no Siri integration, no Lock Screen presence. The user forgets they're wearing the ring because there's no ambient reminder. They can't share a note to Slack without copying text manually. When they switch to a Work Focus, the app doesn't know and keeps mixing personal notes with work context. The product feels like an afterthought on the phone, not an extension of it.
+      </div>
+      <p>For a product whose philosophy is "technology as self-extension," deep OS integration isn't a nice-to-have -- it's existential. The ring extends the person; the iOS integrations extend the ring into the phone's surface area. Without this, the "self-extension" stops at the app icon.</p>
+    </div>
+
+    <div class="cto-questions">
+      <div class="section-label">Open Questions for the CTO</div>
+      <div class="q-item">
+        <div class="q-text">"How deep are you going on OS integrations for V1? Are Live Activities and widgets in scope, or is that post-launch?"</div>
+        <div class="q-why">Scope question. Tells you what's prioritized and whether you'd be building these or they're on the roadmap for later. Also reveals how they think about V1 scope discipline.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"For a product that's about capturing thoughts throughout the day, ambient presence on the Lock Screen and Home Screen feels critical. Is that a shared view on the team, or is the app experience the primary focus?"</div>
+        <div class="q-why">Probes product philosophy. If they're app-first only, the "self-extension" vision has a gap. If they agree but haven't prioritized it, that might be your impact area.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"Are you thinking about App Intents for Siri / Shortcuts integration? With Apple Intelligence, being Siri-accessible could be a major distribution advantage -- people could query their Stream notes through Apple's own AI."</div>
+        <div class="q-why">Forward-looking strategic question. Apple Intelligence + App Intents could make Stream's data accessible through Siri, which is free distribution. Shows you're thinking about platform leverage.</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text">"Focus Filters seem like a natural fit -- auto-tagging notes as Work or Personal based on the active Focus mode. Is context-aware capture something you've explored?"</div>
+        <div class="q-why">Suggests a specific, high-value feature that connects the ring's always-with-you nature to iOS's built-in context system. Shows product engineering thinking.</div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<div class="divider-procedure"></div>
+<h2 id="data-pipeline" class="toc-link">5. Data Pipeline Deep Dive</h2>
+<!-- ============================================================ -->
+
+<div class="flow-diagram">
+  <strong>End-to-End Data Flow</strong><br><br>
+  [User touches ring touchpad]<br>
+  &darr;<br>
+  [Ring mic activates, captures audio]<br>
+  &darr;<br>
+  [On-ring DSP compresses audio (LC3/Opus ~32 Kbps)]<br>
+  &darr;<br>
+  [Compressed audio via BLE GATT notifications] ---> [If no phone: store on-ring flash]<br>
+  &darr;<br>
+  [iPhone receives via CoreBluetooth characteristic subscription]<br>
+  &darr;<br>
+  [AVAudioEngine buffers &amp; decodes]<br>
+  &darr;<br>
+  +--------+--------+<br>
+  |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>
+  v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v<br>
+  [On-device: WhisperKit]&nbsp;&nbsp;[WebSocket to cloud]<br>
+  [Quick transcription]&nbsp;&nbsp;&nbsp;&nbsp;[High-accuracy transcription]<br>
+  &darr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&darr;<br>
+  +--------+--------+<br>
+  &darr;<br>
+  [LLM Processing: organize, summarize, extract insights]<br>
+  &darr;<br>
+  [SwiftData local store] &lt;--&gt; [CloudKit sync]<br>
+  &darr;<br>
+  [SwiftUI renders: notes, summaries, conversation timeline]<br>
+  &darr;<br>
+  [Haptic confirms on ring]
+</div>
+
+<div class="warning-box">
+  <strong>Critical Architecture Decision:</strong> Audio is transcribed and then <strong>discarded</strong>. Only text is stored. This is a deliberate privacy stance but creates a real engineering constraint: you can't retroactively reprocess audio with better models. The transcription quality at capture time is the quality you get. This makes codec selection and transcription model choice extremely important.
+</div>
+
+<!-- ============================================================ -->
+<div class="divider-warning"></div>
+<h2 id="constraints" class="toc-link">6. Technical Constraints</h2>
+<!-- ============================================================ -->
+
+<p>These are the hard engineering problems an iOS Product Engineer at Sandbar would face.</p>
+
+<div class="three-col">
+  <div class="col-card">
+    <h4>BLE Bandwidth</h4>
+    <p>Theoretical 1-2 Mbps, practical ~200-300 Kbps. Raw speech audio doesn't fit. Must compress on-ring to ~32 Kbps. Before BLE 5.2, there was <strong>no native BLE audio support</strong>.</p>
+  </div>
+  <div class="col-card">
+    <h4>Ring Battery</h4>
+    <p>Smart rings: 10-18 mAh typical. Health rings last days/weeks. Continuous audio recording drains much faster. "All-day" is aggressive for a mic-equipped ring.</p>
+  </div>
+  <div class="col-card">
+    <h4>iOS Background Limits</h4>
+    <p>iOS suspends apps shortly after backgrounding. Can't maintain continuous audio stream from background. Must use BLE notifications to wake app + local ring storage as buffer.</p>
+  </div>
+</div>
+
+<details>
+  <summary>iOS Background Execution -- The Biggest Challenge</summary>
+  <div class="inner">
+    <p>This is arguably the single hardest technical challenge for the iOS engineer.</p>
+    <ul>
+      <li>Must declare <code>bluetooth-central</code> in Info.plist for background BLE</li>
+      <li>iOS can terminate the app anytime to free memory</li>
+      <li>Only certain BLE events can relaunch the app: peripheral discovery, connection events, characteristic notifications</li>
+      <li>Background scanning restrictions: must specify service UUIDs, <code>allowDuplicates</code> ignored</li>
+      <li>The app can't maintain a continuous audio stream from background</li>
+    </ul>
+    <p><strong>This is why Sandbar's "record on ring, sync later" architecture makes so much sense</strong> -- it sidesteps iOS background limitations. The ring is the source of truth, the phone is a processing and display layer.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Audio Quality vs. Transcription Accuracy</summary>
+  <div class="inner">
+    <p>The chain of quality: <strong>Ring mic quality &rarr; Codec compression &rarr; BLE transmission &rarr; Transcription accuracy</strong></p>
+    <p>Each step degrades. A tiny ring microphone compressed to 32 Kbps over BLE needs to produce audio good enough for Whisper/GPT to transcribe accurately. If transcription quality is poor, the entire product fails -- there's no going back to re-process since audio is discarded.</p>
+    <p>This is likely where significant engineering effort is focused.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Privacy & App Store Risks</summary>
+  <div class="inner">
+    <ul>
+      <li>Apps must request explicit consent and show visual indication when recording</li>
+      <li>App Privacy Report shows users exactly when mic was accessed in last 7 days</li>
+      <li>Apple can reject apps without compliant privacy policies</li>
+    </ul>
+    <p><strong>Sandbar's mitigation:</strong> Mic is off by default, requires physical touchpad press. This is the strongest privacy posture in the category -- it's opt-in per-recording, not always-on. The physical gesture requirement likely helps significantly with App Store approval vs. always-listening competitors.</p>
+    <p><strong>Compliance bar:</strong> Plaud has achieved ISO 27001, GDPR, SOC II, HIPAA compliance. This is the standard Sandbar needs to meet for enterprise adoption.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Latency Requirements</summary>
+  <div class="inner">
+    <table>
+      <tr><th>Interaction</th><th>Acceptable Latency</th><th>Notes</th></tr>
+      <tr><td>Voice capture to haptic confirm</td><td>&lt;200ms</td><td>Must feel instant. Handled on-ring.</td></tr>
+      <tr><td>Note appearing in app</td><td>1-3 seconds</td><td>BLE transfer + transcription. Users can tolerate slight delay.</td></tr>
+      <tr><td>AI chat response</td><td>2-5 seconds</td><td>Async interaction, not conversational. More tolerant.</td></tr>
+      <tr><td>Daily summary generation</td><td>Minutes</td><td>Batch processing, no real-time expectation.</td></tr>
+    </table>
+    <p><strong>Key insight:</strong> For Sandbar's use case (voice notes + async AI), latency is less critical than for real-time conversational AI. This is a design advantage -- they don't need sub-second AI responses.</p>
+  </div>
+</details>
+
+<!-- ============================================================ -->
+<div class="divider-procedure"></div>
+<h2 id="questions" class="toc-link">7. CTO Meeting Questions</h2>
+<!-- ============================================================ -->
+
+<p>Questions organized by area of interest for the conversation with Kirak. Each includes inference notes showing the reasoning &mdash; demonstrating not just what to ask but <em>why</em> it matters and what the answer reveals. You won't ask all of these. You'll ask 5-8 that emerge naturally from the demo and conversation.</p>
+
+<!-- PERSONALIZATION / INNER VOICE -->
+<div class="tier-section tier-1">
+  <div class="tier-header">
+    <span class="tier-badge">Highest Interest</span>
+    Personalization &amp; Inner Voice AI
+  </div>
+  <div class="tier-body">
+    <p style="font-size:0.9rem; color:#888; margin-bottom:1rem;">These are the questions you're most excited about. They speak to the application layer &mdash; how the product becomes intelligent and personal. They also directly engage Kirak's stream processing expertise.</p>
+
+    <div class="tier-q">
+      <div class="q-category">Architecture / Kirak's Expertise</div>
+      <div class="q-main">"With your stream processing background, are you doing real-time entity extraction &mdash; building a running knowledge graph of the user's world (people, projects, topics) &mdash; or is the personalization more prompt-engineering driven right now?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Strongest question in the bank. Kirak's PhD is in distributed systems and stream processing. If they're building a real-time entity extraction pipeline feeding a knowledge graph, that's sophisticated architecture directly leveraging his expertise. If it's prompt engineering with conversation history, that's simpler but less technically defensible. Either way, this engages him where he's deepest.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Personalization Architecture</div>
+      <div class="q-main">"The 'Inner Voice' personalization is the most compelling feature to me. Can you talk about how it works architecturally? Is it more retrieval-based &mdash; pulling the user's past context into prompts &mdash; or is there actual model-level adaptation?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Almost certainly RAG with vector embeddings, not fine-tuning. mem0-style adaptive memory layer is the standard pattern in 2025-2026. The base LLM stays the same; what changes is the context injected into prompts. Asking this shows you know the landscape of personalization approaches.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Cold-Start / Churn</div>
+      <div class="q-main">"How are you handling the cold-start problem? The first few days where the AI doesn't know the user yet seem like a churn risk. Is there a rich onboarding flow, or do you seed from other data sources like contacts or calendar?"</div>
+      <div class="q-inference"><strong>Inference:</strong> If the AI feels generic for the first week, users churn before it gets good. They need a strategy &mdash; rich onboarding ("tell us about yourself"), seeding from existing data, or accepting that V1 personalization takes time and focusing on other immediate value. The answer reveals product maturity on the hardest UX problem.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">On-Device RAG</div>
+      <div class="q-main">"For the personalization layer, is any of the retrieval or embedding happening on-device? With sqlite-vec and Apple's Foundation Models, you could run the full RAG pipeline locally &mdash; which would be a powerful privacy story."</div>
+      <div class="q-inference"><strong>Inference:</strong> On-device RAG is feasible for &lt;50K vectors using sqlite-vec or VecturaKit on iPhone. For a personal notes database, well within range. Zero cloud cost for personalization queries and complete privacy. The question is whether they've considered this vs. defaulting to cloud.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Privacy / Retroactive Processing</div>
+      <div class="q-main">"Audio is discarded after transcription &mdash; does that constraint limit what you can do with retroactive AI processing? You can't go back and extract new features from past conversations &mdash; emotion, tone, improved speaker diarization."</div>
+      <div class="q-inference"><strong>Inference:</strong> Every insight must be extracted at capture time. This shapes the entire ML pipeline &mdash; you can't retroactively improve transcription or extract features you didn't think to capture initially. A strong architectural constraint with real implications for how the personalization layer evolves.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AI ARCHITECTURE / ON-DEVICE PROCESSING -->
+<div class="tier-section tier-2">
+  <div class="tier-header">
+    <span class="tier-badge">High Interest</span>
+    AI Architecture &amp; On-Device Processing
+  </div>
+  <div class="tier-body">
+    <p style="font-size:0.9rem; color:#888; margin-bottom:1rem;">The economics and architecture of the AI pipeline &mdash; where processing happens, what it costs, and how it shapes the iOS work.</p>
+
+    <div class="tier-q">
+      <div class="q-category">Economics / Architecture</div>
+      <div class="q-main">"How much of the transcription pipeline runs on the phone vs. cloud? At $10/month with Apple's 30% cut bringing that to $7, the economics of cloud LLM calls per note must be a real consideration."</div>
+      <div class="q-inference"><strong>Inference:</strong> Cloud transcription via Whisper API alone costs $3.60-$7.20/month per user at 20 notes/day. After Apple's cut, margins are razor thin. Strong economic pressure toward on-device processing via WhisperKit. Shows you think about business constraints, not just code.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Decision Boundary</div>
+      <div class="q-main">"You mention a blend of on-device, phone, and cloud processing. How are you thinking about the decision boundary for what runs where &mdash; especially as Apple's on-device models keep getting more capable?"</div>
+      <div class="q-inference"><strong>Inference:</strong> This is a strategic architecture question. If on-device models get good enough, cloud costs drop dramatically and privacy improves. The balance shifts every WWDC. Shows you're thinking about the trajectory, not just current state.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Apple Foundation Models</div>
+      <div class="q-main">"How much are you leaning into Apple's on-device Foundation Models? The 4,096 token context window feels limiting for longer voice captures &mdash; has that been a constraint?"</div>
+      <div class="q-inference"><strong>Inference:</strong> 4,096 tokens (input + output) &asymp; 2-3 minutes of transcribed speech. Longer captures must be truncated, chunked, or sent to cloud. Real architectural constraint that shapes the entire pipeline.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Memory Management</div>
+      <div class="q-main">"Is the iOS processing pipeline serial or parallel? WhisperKit uses ~1.5GB and Foundation Models ~1-2GB &mdash; on an 8GB device, running both simultaneously might be tight. How are you managing model loading?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Memory management of on-device ML models is real iOS engineering. You may need to load WhisperKit, run transcription, unload it, then load Foundation Models for text processing. Sequential model loading adds latency but avoids memory pressure. The answer reveals how production-ready the pipeline is.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Product Bet</div>
+      <div class="q-main">"If you could only optimize one thing right now &mdash; on-device processing speed or cloud AI quality &mdash; which would you prioritize?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Speed = building for habit formation (instant gratification). Quality = building for value differentiation (the AI IS the product). The answer tells you the product bet and directly shapes what your iOS work looks like.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Multi-LLM Routing</div>
+      <div class="q-main">"You mention using multiple LLMs. How does the routing work &mdash; is there a classifier deciding which model handles which task, or is it more static?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Multi-LLM orchestration at seed stage is ambitious. Almost certainly third-party APIs with static routing (Whisper for transcription, GPT for organization) rather than dynamic. Cost structure at $10/month is a real constraint.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Privacy / Audio Buffer</div>
+      <div class="q-main">"Since audio is discarded after transcription, have you considered keeping a short-term audio buffer for re-processing if the user flags a bad transcription? Or does the privacy stance rule that out?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Real tension between privacy commitments and quality recovery. A 24-hour local buffer with auto-delete could be pragmatic, but may contradict "audio is never stored" messaging. No clean answer &mdash; good discussion topic.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BLE / SYNC PROTOCOL -->
+<div class="tier-section tier-3">
+  <div class="tier-header">
+    <span class="tier-badge">Technical Depth</span>
+    BLE, Sync Protocol &amp; iOS Plumbing
+  </div>
+  <div class="tier-body">
+    <p style="font-size:0.9rem; color:#888; margin-bottom:1rem;">The fundamental infrastructure questions. These demonstrate you've thought about what the actual iOS engineering work looks like at the protocol level.</p>
+
+    <div class="tier-q">
+      <div class="q-category">Sync Protocol / Manifest</div>
+      <div class="q-main">"Does the ring send a manifest before bulk transfer &mdash; 'I have N recordings since timestamp X' &mdash; or does it just start streaming data? And does the protocol support resuming if the connection drops mid-sync?"</div>
+      <div class="q-inference"><strong>Inference:</strong> A manifest enables "Syncing 5 notes..." in the UI vs. a blind spinner. Resumability matters for longer recordings. For short captures (&lt;30s), restart is simpler and fine. Shows you've thought about protocol design at the byte level.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Flow Control / iOS Gotcha</div>
+      <div class="q-main">"How is flow control handled? BLE GATT notifications don't have backpressure &mdash; iOS has an internal buffer that silently drops packets when full. And iOS introduces ~250ms gaps every ~10 seconds then delivers bursts. Have you had to build application-layer flow control?"</div>
+      <div class="q-inference"><strong>Inference:</strong> One of the most common CoreBluetooth gotchas. Even experienced iOS devs don't know about the silent packet drop issue until they hit it. If they've encountered it, they'll be impressed you know. If they haven't, you're flagging a real problem.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Data Integrity / Two-Phase Commit</div>
+      <div class="q-main">"When does the ring delete a recording &mdash; after BLE transfer completes, or after the phone confirms processing? The standard pattern in Oura and WHOOP is a two-phase commit &mdash; ring keeps data until the phone ACKs processing, not just receipt."</div>
+      <div class="q-inference"><strong>Inference:</strong> Delete-after-transfer risks data loss if the phone crashes between receiving and persisting. Delete-after-processing-confirmed is the safe approach. Shows awareness of how established wearable companies handle this.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Backlog Sync / Edge Case</div>
+      <div class="q-main">"When the ring has been offline and reconnects with a backlog of recordings, what does the sync and processing experience look like? Is there a processing queue, and how are you managing throughput?"</div>
+      <div class="q-inference"><strong>Inference:</strong> 60 seconds of audio at 32 Kbps = ~240KB = ~1,320 GATT packets at 182 bytes each. Syncing 5 recordings is ~6,600 packets. This is real engineering &mdash; you're essentially implementing a transport protocol on top of BLE.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Recording During Sync</div>
+      <div class="q-main">"What happens when you're recording a new note while a backlog sync is in progress? Does the new recording queue behind the backlog, take priority, or do you interleave on different GATT characteristics?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Queue behind = simple, user waits. Priority interrupt = complex state management, better UX. Interleave = most complex, multiple characteristics. Every BLE wearable has to solve this.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Clock Drift</div>
+      <div class="q-main">"How are you handling clock drift between the ring and the phone? The ring's MCU doesn't have NTP &mdash; over days or weeks, timestamps will drift. Is the phone correcting on sync?"</div>
+      <div class="q-inference"><strong>Inference:</strong> If the ring's clock drifts 30 seconds over a week, note timestamps become inaccurate. Subtle bug source many teams don't think about until they see timestamps that don't make sense.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Sync Initiation</div>
+      <div class="q-main">"Who initiates sync &mdash; phone pull or ring push? A pull model where the phone writes to a sync control point &mdash; 'give me everything after sequence N' &mdash; seems more robust for avoiding duplicates."</div>
+      <div class="q-inference"><strong>Inference:</strong> Phone-initiated pull avoids duplicate transfers, phone controls pacing. Ring-initiated push is simpler but risks re-sending. Reveals protocol design maturity.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">GATT vs L2CAP</div>
+      <div class="q-main">"Are you using GATT notifications for audio streaming, or have you looked at L2CAP channels for higher throughput?"</div>
+      <div class="q-inference"><strong>Inference:</strong> GATT maxes ~2-7 KB/s. L2CAP (iOS 11+) provides stream-oriented sockets with much higher throughput. For continuous audio, L2CAP might be better, but less documented. Shows you know both options exist.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Background Termination</div>
+      <div class="q-main">"When the app gets terminated by iOS in background, how does the ring handle it? Is there on-ring buffering, and how much latency on relaunch?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Force-quit permanently kills State Preservation &amp; Restoration. System-terminated can relaunch via CoreBluetooth events. Ring must buffer locally &mdash; no guarantee the phone is listening. The single hardest iOS + BLE challenge.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Connection Stability</div>
+      <div class="q-main">"How stable is the BLE connection in real-world conditions &mdash; walking, subway, pocket transitions? What's the reconnection strategy?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Noise Suppression</div>
+      <div class="q-main">"The whisper-in-noisy-environments use case &mdash; is noise suppression happening on-ring before compression, or phone-side?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Phone-side = raw noisy audio over BLE, wasteful. On-ring = more MCU work, impacts battery. Answer reveals where the hardest signal processing challenge sits.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Pairing UX</div>
+      <div class="q-main">"Are you using AccessorySetupKit for pairing, or a custom onboarding flow?"</div>
+      <div class="q-context">AccessorySetupKit (iOS 18+) enables AirPods-like one-tap pairing. First impressions matter for hardware.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">GATT Profile</div>
+      <div class="q-main">"What does the GATT profile look like? Custom service? How are you handling MTU negotiation across different iPhone models?"</div>
+      <div class="q-context">Protocol-level detail. Only ask if conversation goes deep into BLE specifics.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRODUCT / VISION / ROLE -->
+<div class="tier-section tier-4">
+  <div class="tier-header">
+    <span class="tier-badge">Closers</span>
+    Product Vision, Role &amp; Strategy
+  </div>
+  <div class="tier-body">
+    <p style="font-size:0.9rem; color:#888; margin-bottom:1rem;">Use these when the conversation shifts from technical depth to fit, vision, and practical questions about the role.</p>
+
+    <div class="tier-q">
+      <div class="q-category">Role</div>
+      <div class="q-main">"What's the hardest unsolved problem on the iOS side right now?"</div>
+      <div class="q-context">Best closing question. The answer tells you what your first quarter looks like.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Role</div>
+      <div class="q-main">"How much of the day-to-day is BLE communication layer versus app experience layer?"</div>
+      <div class="q-context">Shows self-awareness about your strengths.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Vision</div>
+      <div class="q-main">"Your CTRL-labs background was neural interfaces. How does that neuroscience perspective shape product decisions here? Do you see the ring as a stepping stone?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Product</div>
+      <div class="q-main">"You've described this as 'a mouse for voice.' What's the moment you want users to have where they realize this is a new interaction primitive?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Product</div>
+      <div class="q-main">"The 'Inner Voice AI' &mdash; generating responses from the user's own voice &mdash; is a strong position against the 'AI assistant' trend. How do you measure whether it's landing?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Demo</div>
+      <div class="q-main">"During the demo, I'd love to see what happens in the gap between speaking and the note appearing. What's happening there?"</div>
+      <div class="q-context">Naturally leads into the on-device vs. cloud discussion.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">UX</div>
+      <div class="q-main">"With touch-to-activate, how are you handling capturing the first few words? Rolling buffer on-ring, or press-pause-speak?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Rolling pre-buffer means the mic IS always on, contradicting privacy messaging. No buffer means first 200-500ms of speech may be missed. Each choice has implications.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Latency</div>
+      <div class="q-main">"What's the current latency from 'user finishes speaking' to 'organized note appears'? And is there a target?"</div>
+      <div class="q-inference"><strong>Inference:</strong> Under 3 seconds = likely on-device. 5-10+ seconds = cloud-dependent. If they don't know this number, it signals metrics maturity.</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Scope</div>
+      <div class="q-main">"Summer 2026 ship target &mdash; where is the iOS app in its lifecycle? Greenfield or significant architecture already?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">iOS / Product</div>
+      <div class="q-main">"You're launching iOS-only. Is the app a companion to the ring, or the primary surface where value is delivered?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">OS Integration</div>
+      <div class="q-main">"How deep on OS integrations for V1? Live Activities, widgets in scope or post-launch?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Team</div>
+      <div class="q-main">"What does 'product engineer' mean to you vs. traditional iOS engineer? How involved are engineers in product decisions?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Team</div>
+      <div class="q-main">"How large is the iOS team? Joining a team about to scale, or staying lean through launch?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Competitive</div>
+      <div class="q-main">"Humane and Rabbit tried to replace the phone. You're not. What did you learn from those launches?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Competitive</div>
+      <div class="q-main">"$249-299 plus subscription &mdash; premium territory. Who's the day-one user?"</div>
+    </div>
+
+    <div class="tier-q">
+      <div class="q-category">Platform Risk</div>
+      <div class="q-main">"Apple's investing in on-device AI. Tailwind or threat &mdash; given AirPods already have mics, Siri, and on-device LLMs?"</div>
+      <div class="q-inference"><strong>Inference:</strong> The real competitive threat isn't Rabbit/Humane &mdash; it's Apple. Don't bring this up unprompted, but if competitive landscape comes up, this is the sophisticated version.</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="checkpoint">
+  <div class="checkpoint-header">Meeting Playbook</div>
+  <p>Kirak will show a demo first, then discuss the product and problem, then "dig into specific stories on both sides." Let the demo guide which section you pull from. <strong>Lead with what excites you</strong> &mdash; the Personalization and AI Architecture questions. These are where your genuine interest shows, and genuine interest is the strongest signal in a founder conversation.</p>
+  <p>The BLE questions demonstrate technical depth in an area you're still building confidence. Use them when the conversation naturally goes there, not as openers. The closers fill the last 10 minutes when things shift to fit and logistics.</p>
+  <p><strong>The goal isn't to ask all of these.</strong> It's to have loaded rounds so you can fire the right one at the right moment.</p>
+</div>
+
+<div class="milestone">Research compiled through multi-agent synthesis across 14+ sources. See sandbar-founder-meeting-prep.html for the interview-specific playbook.</div>
+
+</body>
+</html>
